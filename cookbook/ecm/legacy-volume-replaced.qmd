@@ -1,0 +1,170 @@
+---
+title: "Legacy Volume Replaced"
+description: "Share of ECM's FY25-26 active credentials whose ECM application a live CanadaLogin service has replaced."
+---
+
+The proportion of the legacy External Credential Management (ECM) service's
+volume that CanadaLogin has replaced by a given date. Each ECM application
+counts by its size on ECM, its average active credentials over FY25-26.
+
+This metric is useful for tracking how much of ECM CanadaLogin has replaced. It
+is the "Legacy volume replaced" tile and the "Legacy sign-in volume replaced by
+CanadaLogin" chart in By the Numbers.
+
+## Calculation
+
+The share is the credentials of replaced ECM applications divided by the
+credentials of all ECM applications.
+
+1. **Size.** Each ECM application's size is its `active_credentials` in
+   [`ecm.credential_baseline`](../../catalog/ecm/credential_baseline.qmd). The
+   denominator is the total over every row.
+2. **Services.** An ECM application's replacement services are its rows in
+   [`rp.alias`](../../catalog/rp/alias.qmd), where `alias` is the
+   application's `ecm_service`. Join on `alias` alone. An application with no
+   alias rows has no replacement yet.
+3. **Replaced on.** An application counts as replaced on the latest
+   `launch_date` in [`rp.service`](../../catalog/rp/service.qmd) among its
+   services. It counts only once all of them have a launch date. A service
+   with no launch date means the application is not replaced yet.
+4. **Sign-in Canada.** Sign-in Canada (`https://auth.id.canada.ca`) maps to
+   several services, so it counts in parts instead, from
+   [`ecm.sic_split`](../../catalog/ecm/sic_split.qmd). Each part counts on its
+   own services' launches, by the rule above. A part's size is Sign-in Canada's
+   credentials times its `part_share`, divided by the sum of `part_share` over
+   the distinct parts. Do not also count Sign-in Canada whole. Its parts count
+   only while it has rows in `rp.alias`, as any application must.
+5. **Share.** Add up the sizes replaced on or before the date, and divide by
+   the denominator.
+
+See the [ECM](../../catalog/ecm.qmd) catalog page for how the tables fit
+together.
+
+::: {.callout-note collapse="true" title="Example queries"}
+
+::: {.panel-tabset}
+
+## SQL
+
+```sql
+WITH mapped AS (
+    -- ECM applications with a replacement, one row per service
+    SELECT DISTINCT b.ecm_service, a.rp_id, b.active_credentials AS credentials
+    FROM ecm.credential_baseline b
+    JOIN rp.alias a ON a.alias = b.ecm_service
+),
+parts AS (
+    -- part_share repeats on each row of a part, so take it once per part
+    SELECT ecm_service, part, max(part_share) AS part_share,
+           sum(max(part_share)) OVER (PARTITION BY ecm_service) AS total_share
+    FROM ecm.sic_split
+    GROUP BY ecm_service, part
+),
+replacements AS (
+    -- An ECM application that is not split counts whole
+    SELECT ecm_service, ecm_service AS part, rp_id, credentials
+    FROM mapped
+    WHERE ecm_service NOT IN (SELECT ecm_service FROM ecm.sic_split)
+    UNION ALL
+    -- A split ECM application counts part by part
+    SELECT s.ecm_service, s.part, s.rp_id,
+           m.credentials * p.part_share / p.total_share AS credentials
+    FROM ecm.sic_split s
+    JOIN parts p ON p.ecm_service = s.ecm_service AND p.part = s.part
+    JOIN (SELECT DISTINCT ecm_service, credentials FROM mapped) m
+      ON m.ecm_service = s.ecm_service
+),
+replaced AS (
+    -- Replaced when its last service launched, and NULL until all have
+    SELECT r.ecm_service, r.part, max(r.credentials) AS credentials,
+           CASE WHEN count(*) = count(s.launch_date)
+                THEN max(CAST(s.launch_date AS DATE)) END AS replaced_on
+    FROM replacements r
+    LEFT JOIN rp.service s ON s.rp_id = r.rp_id
+    GROUP BY r.ecm_service, r.part
+)
+SELECT coalesce(sum(r.credentials / t.credentials), 0) AS share_replaced
+FROM replaced r
+CROSS JOIN (
+    SELECT sum(active_credentials) AS credentials
+    FROM ecm.credential_baseline
+) t
+-- set the date: launches on or before it count
+WHERE r.replaced_on <= DATE '2026-11-22';
+```
+
+## R
+
+```r
+mapped <- tbl(con, in_schema("ecm", "credential_baseline")) |>
+  inner_join(tbl(con, in_schema("rp", "alias")), by = c(ecm_service = "alias")) |>
+  distinct(ecm_service, rp_id, credentials = active_credentials)
+
+sic_split <- tbl(con, in_schema("ecm", "sic_split"))
+
+# part_share repeats on each row of a part, so take it once per part
+parts <- sic_split |>
+  group_by(ecm_service, part) |>
+  summarise(part_share = max(part_share, na.rm = TRUE), .groups = "drop") |>
+  group_by(ecm_service) |>
+  mutate(total_share = sum(part_share, na.rm = TRUE)) |>
+  ungroup()
+
+replacements <- union_all(
+  # An ECM application that is not split counts whole
+  mapped |>
+    anti_join(sic_split, by = "ecm_service") |>
+    transmute(ecm_service, part = ecm_service, rp_id, credentials),
+  # A split ECM application counts part by part
+  sic_split |>
+    select(ecm_service, part, rp_id) |>
+    inner_join(parts, by = c("ecm_service", "part")) |>
+    inner_join(distinct(mapped, ecm_service, credentials), by = "ecm_service") |>
+    transmute(ecm_service, part, rp_id,
+              credentials = credentials * part_share / total_share)
+)
+
+total <- tbl(con, in_schema("ecm", "credential_baseline")) |>
+  summarise(total = sum(active_credentials, na.rm = TRUE))
+
+replacements |>
+  left_join(tbl(con, in_schema("rp", "service")), by = "rp_id") |>
+  group_by(ecm_service, part) |>
+  # Replaced when its last service launched, and NA until all have
+  summarise(
+    credentials = max(credentials, na.rm = TRUE),
+    replaced_on = if_else(any(is.na(launch_date)), NA,
+                          max(as.Date(launch_date), na.rm = TRUE)),
+    .groups = "drop"
+  ) |>
+  # set the date: launches on or before it count
+  filter(replaced_on <= as.Date("2026-11-22")) |>
+  cross_join(total) |>
+  summarise(share_replaced = coalesce(sum(credentials / total, na.rm = TRUE), 0))
+```
+
+:::
+
+:::
+
+## Interpretation notes
+
+**The share weights ECM applications by size, not people.** ECM and CanadaLogin
+credentials cannot be linked, so the share does not count people who moved.
+Replacing a large application moves it far more than replacing a small one. Do
+not compare it with CanadaLogin account counts.
+
+**The baseline is fixed at FY25-26.** Each size is the application's average
+active credentials from April 2025 to March 2026.
+
+**The Sign-in Canada shares are an estimate.** Each part's `part_share` is its
+share of CanadaLogin active credentials in October 2026, not an ECM count. The
+shares stay fixed.
+
+## Alternative names
+
+- ecm replacement
+- ecm volume replaced
+- legacy sign-in volume replaced
+- ecm volume with a canadalogin replacement
+- gckey replacement share
