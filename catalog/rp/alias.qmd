@@ -1,11 +1,12 @@
 ---
 title: "rp.alias"
-description: "Maps each identifier or name a source system uses for a service back to one rp_id."
+description: "Maps each identifier or name a source system uses for a service back to its rp_id, or to several rp_ids for some ECM aliases."
 ---
 
 One row per string that refers to a relying party. The same service is called
 different things in different systems, and this table maps each of those strings
-back to a single `rp_id`.
+back to a single `rp_id`. The exception is an ECM alias, which can map to several
+(see the Notes).
 
 Use it to join tables that have no shared service identifier, such as
 `ibm_verify_events_transformed.events_app_login_counts.application_id` and the `rp_name` breakdown in the
@@ -32,7 +33,7 @@ single Parquet file. Not partitioned, overwritten in place, current state only.
 |---|---|---|
 | `alias` | `string` | The string that refers to the service, exactly as the source system writes it. |
 | `rp_id` | `integer` | The relying party this alias refers to. Joins to `rp.service.rp_id`. |
-| `source` | `string` | Where the alias was first encountered, for example `IBM Verify Application ID` or `Google Analytics`. Record keeping only, see the note below. |
+| `source` | `string` | Where the alias was first encountered, for example `IBM Verify Application ID`, `Google Analytics` or `ECM`. Record keeping only, see the note below. |
 | `fetched_at` | `timestamp` | When the Lambda last read the source sheet, in UTC. |
 
 ## Notes
@@ -52,7 +53,21 @@ application would stop matching its name row.
 example, `MyCGC` is `MyCGC` in Google Analytics but has one ID row (and one name
 row) for each of its two IBM Verify applications, `MyCGC - CGC - .NET - Prod` and
 `MyCGC - CGC - Power Pages - Prod`. Joining a fact table through
-this lookup is a many-to-one join, so aggregate after the join, not before.
+this lookup is a many-to-one join for any non-ECM alias, so aggregate after the
+join, not before.
+
+**An ECM alias can map to several `rp_id`s.** An ECM alias (`source` is `ECM`) names
+the legacy External Credential Management (ECM) application that a CanadaLogin
+service replaced. ECM was the GCKey and Interac Sign-In Service platform. The
+alias is the name exactly as ECM's reporting database stores it, which is a relying-party URL or a GC
+Credential Federation client ID, mixed case included. When several services
+together replaced one ECM application, the alias has one row for each of them.
+For example, Sign-in Canada, `https://auth.id.canada.ca`, maps to eight services.
+For these rows the join is many-to-many. Joining ECM credential counts through
+the alias counts each credential once for every mapped service. Aggregate by the ECM
+name rather than by `rp_id`, or split the volume across the services first. See
+[`ecm.credential_baseline`](../ecm/credential_baseline.qmd) and
+[`ecm.sic_split`](../ecm/sic_split.qmd).
 
 **Not every string in the analytics tables is an alias.** The `rp_name` breakdown
 in the Google Analytics funnel tables also contains `RESERVED_TOTAL` (the
