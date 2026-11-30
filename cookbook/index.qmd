@@ -23,7 +23,7 @@ The cookbook is organized by data source:
 - Platform
 - Jira (PSOM)
 - Google Analytics
-- Cross-source / interpretive metrics (planned)
+- External Credential Management (ECM)
 
 The companion [Data Catalog](../catalog/index.qmd) describes the underlying tables
 that these metrics are calculated from, field by field.

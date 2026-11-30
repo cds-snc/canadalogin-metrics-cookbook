@@ -1,0 +1,42 @@
+---
+title: ECM
+listing:
+  - id: metrics
+    contents:
+      - ecm/legacy-volume-replaced.qmd
+    type: table
+    fields: [title, description]
+    field-display-names:
+      title: Metric
+    sort: false
+    sort-ui: false
+    filter-ui: false
+
+---
+
+Metrics in this section use data from the legacy External Credential
+Management (ECM) service, in the `ecm` schema. ECM is GCKey plus the Interac
+Sign-In Service. Use them to put CanadaLogin in the context of the service it
+replaces.
+
+The relevant tables are:
+
+- [`ecm.credential_baseline`](../catalog/ecm/credential_baseline.qmd) - each
+  ECM application's credential counts for FY25-26
+- [`ecm.sic_split`](../catalog/ecm/sic_split.qmd) - how Sign-in Canada divides
+  between the CanadaLogin partner groups that replaced it
+- [`rp.alias`](../catalog/rp/alias.qmd) - maps each ECM application to the
+  CanadaLogin services that replaced it
+
+This site says "ECM application" for the ECM side and "service" for
+CanadaLogin. See the [ECM](../catalog/ecm.qmd) catalog page for how the tables
+join.
+
+**ECM data counts credentials, not people.** ECM and CanadaLogin credentials
+cannot be linked, so no metric can follow a person from one to the other.
+Compare the two services in aggregate only.
+
+## Metrics
+
+::: {#metrics}
+:::

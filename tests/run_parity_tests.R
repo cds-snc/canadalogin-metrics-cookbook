@@ -25,7 +25,7 @@ source("tests/extract_blocks.R")
 # Directories whose .qmd files contain documented metric queries.
 cookbook_dirs <- c(
   "cookbook/ibm_verify", "cookbook/call_centre", "cookbook/sre",
-  "cookbook/jira", "cookbook/google_analytics"
+  "cookbook/jira", "cookbook/google_analytics", "cookbook/ecm"
 )
 
 # Evaluate a documented R block. The block self-declares its source table via

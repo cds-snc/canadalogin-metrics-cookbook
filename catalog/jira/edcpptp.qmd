@@ -171,3 +171,16 @@ board.
 `customfield_13583`. The second set is filled in more often, and Applications
 with the first set usually have the second too. Prefer the second set.
 
+**Join to services on the issue key.** Join `key` to `alias` in
+[`rp.alias`](../rp/alias.qmd). Never join on `summary`. Partners rename issues,
+and a renamed issue stops matching without an error. For example,
+`EDCPPTP-763` was "Sanctions" on 2026-11-25 and "Sanctions Application
+Management System (SAMS)" from 2026-11-26.
+
+**Only Applications live on CanadaLogin have aliases.** Applications not yet
+live, and all other issue types, do not match.
+
+**The name rows are labels.** `rp.alias` also holds each live Application's
+`summary` (`source` is `EDCPPTP Application Name`), so people reading the sheet
+can tell the rows apart. A join on `key` never matches them, so there is no
+need to filter on `source`.

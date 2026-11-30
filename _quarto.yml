@@ -98,6 +98,10 @@ website:
               - cookbook/google_analytics/dwell-time.qmd
               - cookbook/google_analytics/signal-check-views.qmd
               - cookbook/google_analytics/where-sessions-started.qmd
+          - section: "ECM"
+            href: cookbook/ecm.qmd
+            contents:
+              - cookbook/ecm/legacy-volume-replaced.qmd
           - text: "Additional Notes"
             href: cookbook/notes.qmd
 #          - cookbook/cross-source.qmd
