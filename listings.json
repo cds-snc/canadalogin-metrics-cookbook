@@ -25,6 +25,7 @@
       "/cookbook/google_analytics/dwell-time.html",
       "/cookbook/call_centre/escalation-rate.html",
       "/cookbook/call_centre/call-escalations.html",
+      "/cookbook/ecm/legacy-volume-replaced.html",
       "/cookbook/ibm_verify/mfa-challenges.html",
       "/cookbook/ibm_verify/mfa-success-rate.html",
       "/cookbook/ibm_verify/mfa-success-rate-by-factor.html",
@@ -239,6 +240,12 @@
       "/catalog/sre/mttr_history.html",
       "/catalog/sre/uptime_summary.html",
       "/catalog/sre/uptime_timeseries.html"
+    ]
+  },
+  {
+    "listing": "/cookbook/ecm.html",
+    "items": [
+      "/cookbook/ecm/legacy-volume-replaced.html"
     ]
   },
   {

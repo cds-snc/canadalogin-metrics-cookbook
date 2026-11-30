@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Maps each identifier or name a source system uses for a service back to one rp_id.">
+<meta name="description" content="Maps each identifier or name a source system uses for a service back to its rp_id, or to several rp_ids for some ECM aliases.">
 
 <title>rp.alias – CanadaLogin Metrics Cookbook</title>
 <style>
@@ -581,6 +581,23 @@ ul.task-list li input[type="checkbox"] {
 </li>
       </ul>
   </li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../cookbook/ecm.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-10-label">ECM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="false" aria-label="Toggle section: ECM">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../cookbook/ecm/legacy-volume-replaced.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Legacy Volume Replaced</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../cookbook/notes.html" class="sidebar-item-text sidebar-link">
@@ -592,21 +609,21 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-10-label">Data Catalog</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-10" aria-controls="quarto-sidebar-section-10" aria-expanded="true" aria-label="Toggle section: Data Catalog">
+ <span class="menu-text" id="quarto-sidebar-section-11-label">Data Catalog</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="true" aria-label="Toggle section: Data Catalog">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-10" aria-labelledby="quarto-sidebar-section-10-label" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/ibm_verify_events_transformed.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-11-label">IBM Verify Counts</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-11" aria-controls="quarto-sidebar-section-11" aria-expanded="false" aria-label="Toggle section: IBM Verify Counts">
+ <span class="menu-text" id="quarto-sidebar-section-12-label">IBM Verify Counts</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: IBM Verify Counts">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-11" aria-labelledby="quarto-sidebar-section-11-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/ibm_verify_events_transformed/events_auth_total_logins.html" class="sidebar-item-text sidebar-link">
@@ -642,12 +659,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/ibm_verify_events_raw.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-12-label">IBM Verify Events</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-12" aria-controls="quarto-sidebar-section-12" aria-expanded="false" aria-label="Toggle section: IBM Verify Events">
+ <span class="menu-text" id="quarto-sidebar-section-13-label">IBM Verify Events</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: IBM Verify Events">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-12" aria-labelledby="quarto-sidebar-section-12-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/ibm_verify_events_raw/authentication_activity.html" class="sidebar-item-text sidebar-link">
@@ -677,12 +694,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/billing.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-13-label">IBM Verify Billing</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-13" aria-controls="quarto-sidebar-section-13" aria-expanded="false" aria-label="Toggle section: IBM Verify Billing">
+ <span class="menu-text" id="quarto-sidebar-section-14-label">IBM Verify Billing</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false" aria-label="Toggle section: IBM Verify Billing">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-13" aria-labelledby="quarto-sidebar-section-13-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/billing/ibm_verify_total_users.html" class="sidebar-item-text sidebar-link">
@@ -700,12 +717,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/call_centre.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-14-label">Call Centre</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-14" aria-controls="quarto-sidebar-section-14" aria-expanded="false" aria-label="Toggle section: Call Centre">
+ <span class="menu-text" id="quarto-sidebar-section-15-label">Call Centre</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false" aria-label="Toggle section: Call Centre">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-14" aria-labelledby="quarto-sidebar-section-14-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/call_centre/weekly_activity_report.html" class="sidebar-item-text sidebar-link">
@@ -723,12 +740,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/sre.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-15-label">Platform</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-15" aria-controls="quarto-sidebar-section-15" aria-expanded="false" aria-label="Toggle section: Platform">
+ <span class="menu-text" id="quarto-sidebar-section-16-label">Platform</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false" aria-label="Toggle section: Platform">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-15" aria-labelledby="quarto-sidebar-section-15-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/sre/mttr_current.html" class="sidebar-item-text sidebar-link">
@@ -758,12 +775,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/jira.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-16-label">Jira</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-16" aria-controls="quarto-sidebar-section-16" aria-expanded="false" aria-label="Toggle section: Jira">
+ <span class="menu-text" id="quarto-sidebar-section-17-label">Jira</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false" aria-label="Toggle section: Jira">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-16" aria-labelledby="quarto-sidebar-section-16-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/jira/psom.html" class="sidebar-item-text sidebar-link">
@@ -805,12 +822,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/google_analytics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-17-label">Google Analytics</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-17" aria-controls="quarto-sidebar-section-17" aria-expanded="false" aria-label="Toggle section: Google Analytics">
+ <span class="menu-text" id="quarto-sidebar-section-18-label">Google Analytics</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="false" aria-label="Toggle section: Google Analytics">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-17" aria-labelledby="quarto-sidebar-section-17-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/google_analytics/property_traffic.html" class="sidebar-item-text sidebar-link">
@@ -876,12 +893,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/rp.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-18-label">Relying Parties</span></a>
-            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-18" aria-controls="quarto-sidebar-section-18" aria-expanded="true" aria-label="Toggle section: Relying Parties">
+ <span class="menu-text" id="quarto-sidebar-section-19-label">Relying Parties</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="true" aria-label="Toggle section: Relying Parties">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-18" aria-labelledby="quarto-sidebar-section-18-label" class="collapse list-unstyled sidebar-section depth2 show">  
+      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth2 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/rp/service.html" class="sidebar-item-text sidebar-link">
@@ -899,12 +916,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/ecm.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-19-label">ECM</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-19" aria-controls="quarto-sidebar-section-19" aria-expanded="false" aria-label="Toggle section: ECM">
+ <span class="menu-text" id="quarto-sidebar-section-20-label">ECM</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false" aria-label="Toggle section: ECM">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-19" aria-labelledby="quarto-sidebar-section-19-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/ecm/credential_baseline.html" class="sidebar-item-text sidebar-link">
@@ -922,12 +939,12 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="../../catalog/ibm_verify.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text" id="quarto-sidebar-section-20-label">IBM Verify (deprecated)</span></a>
-            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-20" aria-controls="quarto-sidebar-section-20" aria-expanded="false" aria-label="Toggle section: IBM Verify (deprecated)">
+ <span class="menu-text" id="quarto-sidebar-section-21-label">IBM Verify (deprecated)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-21" aria-controls="quarto-sidebar-section-21" aria-expanded="false" aria-label="Toggle section: IBM Verify (deprecated)">
               <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
             </button> 
       </div>
-      <ul id="quarto-sidebar-section-20" aria-labelledby="quarto-sidebar-section-20-label" class="collapse list-unstyled sidebar-section depth2 ">  
+      <ul id="quarto-sidebar-section-21" aria-labelledby="quarto-sidebar-section-21-label" class="collapse list-unstyled sidebar-section depth2 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../catalog/ibm_verify/app_login_counts.html" class="sidebar-item-text sidebar-link">
@@ -982,7 +999,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Maps each identifier or name a source system uses for a service back to one rp_id.
+    Maps each identifier or name a source system uses for a service back to its rp_id, or to several rp_ids for some ECM aliases.
   </div>
 </div>
 
@@ -999,7 +1016,7 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<p>One row per string that refers to a relying party. The same service is called different things in different systems, and this table maps each of those strings back to a single <code>rp_id</code>.</p>
+<p>One row per string that refers to a relying party. The same service is called different things in different systems, and this table maps each of those strings back to a single <code>rp_id</code>. The exception is an ECM alias, which can map to several (see the Notes).</p>
 <p>Use it to join tables that have no shared service identifier, such as <code>ibm_verify_events_transformed.events_app_login_counts.application_id</code> and the <code>rp_name</code> breakdown in the Google Analytics funnel tables.</p>
 <p><code>Keywords</code>: Relying party, RP, alias, application ID, application name, crosswalk, lookup, join</p>
 <section id="provenance" class="level2">
@@ -1042,7 +1059,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="odd">
 <td><code>source</code></td>
 <td><code>string</code></td>
-<td>Where the alias was first encountered, for example <code>IBM Verify Application ID</code>, <code>IBM Verify Application Name</code>, <code>Google Analytics</code>, or <code>Call Centre Topics</code>. Record keeping only, see the note below.</td>
+<td>Where the alias was first encountered, for example <code>IBM Verify Application ID</code>, <code>Google Analytics</code> or <code>ECM</code>. Record keeping only, see the note below.</td>
 </tr>
 <tr class="even">
 <td><code>fetched_at</code></td>
@@ -1056,7 +1073,8 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="notes">Notes</h2>
 <p><strong>Join on <code>alias</code> alone. Do not filter on <code>source</code>.</strong> <code>source</code> records where the name was first seen, not which system the name belongs to. Filtering by it before joining will silently drop matches for any alias that turns up in both systems.</p>
 <p><strong>Join IBM Verify applications on the application ID.</strong> Every production IBM Verify application has two rows: one with its numeric <code>application_id</code> as the <code>alias</code>, and one with its name (<code>source</code> is <code>IBM Verify Application ID</code> and <code>IBM Verify Application Name</code>). Join <code>application_id</code> (or the raw tables’ <code>applicationid</code>) to <code>alias</code>. An ID does not change when a partner renames the application, so the join keeps working. A name does change, and a renamed application would stop matching its name row.</p>
-<p><strong>One service, several aliases.</strong> A service has as many rows here as it has strings. For example, <code>MyCGC</code> is <code>MyCGC</code> in Google Analytics but has one ID row (and one name row) for each of its two IBM Verify applications, <code>MyCGC - CGC - .NET - Prod</code> and <code>MyCGC - CGC - Power Pages - Prod</code>. Joining a fact table through this lookup is a many-to-one join, so aggregate after the join, not before.</p>
+<p><strong>One service, several aliases.</strong> A service has as many rows here as it has strings. For example, <code>MyCGC</code> is <code>MyCGC</code> in Google Analytics but has one ID row (and one name row) for each of its two IBM Verify applications, <code>MyCGC - CGC - .NET - Prod</code> and <code>MyCGC - CGC - Power Pages - Prod</code>. Joining a fact table through this lookup is a many-to-one join for any non-ECM alias, so aggregate after the join, not before.</p>
+<p><strong>An ECM alias can map to several <code>rp_id</code>s.</strong> An ECM alias (<code>source</code> is <code>ECM</code>) names the legacy External Credential Management (ECM) application that a CanadaLogin service replaced. ECM was the GCKey and Interac Sign-In Service platform. The alias is the name exactly as ECM’s reporting database stores it, which is a relying-party URL or a GC Credential Federation client ID, mixed case included. When several services together replaced one ECM application, the alias has one row for each of them. For example, Sign-in Canada, <code>https://auth.id.canada.ca</code>, maps to eight services. For these rows the join is many-to-many. Joining ECM credential counts through the alias counts each credential once for every mapped service. Aggregate by the ECM name rather than by <code>rp_id</code>, or split the volume across the services first. See <a href="../../catalog/ecm/credential_baseline.html"><code>ecm.credential_baseline</code></a> and <a href="../../catalog/ecm/sic_split.html"><code>ecm.sic_split</code></a>.</p>
 <p><strong>Not every string in the analytics tables is an alias.</strong> The <code>rp_name</code> breakdown in the Google Analytics funnel tables also contains <code>RESERVED_TOTAL</code> (the all-services rollup), <code>(not set)</code>, and the empty string. None of these are services, and an inner join drops them. If you are reconciling totals, exclude <code>RESERVED_TOTAL</code> explicitly rather than relying on the join to remove it.</p>
 <p><strong>Aliases are exact strings, not patterns.</strong> They are matched literally, with no trimming or case folding. A new IBM Verify application will not resolve until its ID is added to the source sheet by hand.</p>
 
