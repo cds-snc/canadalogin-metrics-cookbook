@@ -51,7 +51,7 @@ One row per `date` per `streamid` per `pagepath` per `pagetitle` per
 | totalusers | integer | Number of distinct users in those sessions. Do not sum |
 | newusers | integer | Number of first-time users in those sessions. Do not sum |
 | pagepath_redacted | string | `pagepath` with the Signal Check token removed. Derived in the ETL. Filter and group on this |
-| page_kind | string | What kind of page this is, one of `signal_check`, `dashboard`, `redirect`, `cookbook`, `preview`, or `other`. Derived in the ETL |
+| page_kind | string | What kind of page this is, one of `signal_check`, `by_the_numbers`, `dashboard`, `redirect`, `cookbook`, `preview`, or `other`. Derived in the ETL |
 
 ## Notes
 
@@ -63,6 +63,8 @@ links can't be guessed. `pagepath_redacted` drops it.
 and the first matching rule wins:
 
 - `signal_check`: a Signal Check edition (`/r/YYYYMMDD_signal-check.html`)
+- `by_the_numbers`: a CanadaLogin by the Numbers edition
+  (`/r/YYYYMMDD_canadalogin-btn.html`)
 - `redirect`: a redirect page that forwards to the latest edition. These
   are listed by name in the pipeline's ETL job
 - `preview`: a Cookbook PR preview (`/canadalogin-metrics-cookbook/pr-preview/`).
