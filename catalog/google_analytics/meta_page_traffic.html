@@ -1117,7 +1117,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>page_kind</td>
 <td>string</td>
-<td>What kind of page this is, one of <code>signal_check</code>, <code>dashboard</code>, <code>redirect</code>, <code>cookbook</code>, <code>preview</code>, or <code>other</code>. Derived in the ETL</td>
+<td>What kind of page this is, one of <code>signal_check</code>, <code>by_the_numbers</code>, <code>dashboard</code>, <code>redirect</code>, <code>cookbook</code>, <code>preview</code>, or <code>other</code>. Derived in the ETL</td>
 </tr>
 </tbody>
 </table>
@@ -1128,6 +1128,7 @@ ul.task-list li input[type="checkbox"] {
 <p><strong>Use <code>page_kind</code> to pick pages.</strong> It is derived from <code>pagepath_redacted</code>, and the first matching rule wins:</p>
 <ul>
 <li><code>signal_check</code>: a Signal Check edition (<code>/r/YYYYMMDD_signal-check.html</code>)</li>
+<li><code>by_the_numbers</code>: a CanadaLogin by the Numbers edition (<code>/r/YYYYMMDD_canadalogin-btn.html</code>)</li>
 <li><code>redirect</code>: a redirect page that forwards to the latest edition. These are listed by name in the pipeline’s ETL job</li>
 <li><code>preview</code>: a Cookbook PR preview (<code>/canadalogin-metrics-cookbook/pr-preview/</code>). These are the team’s own review views, not readership</li>
 <li><code>cookbook</code>: any other Cookbook page</li>

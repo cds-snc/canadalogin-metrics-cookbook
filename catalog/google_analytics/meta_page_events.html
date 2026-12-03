@@ -1017,7 +1017,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 <p>Daily event counts for the meta-analytics GA4 property, which measures who reads Signal Check, the published dashboards, and this Metrics Cookbook. Use it to see how far readers get on a page, such as how long they stay.</p>
-<p>Each row represents one day of a single event on a single page.</p>
+<p>Each row represents one day of a single event, section and panel on a single page.</p>
 <p><code>Keywords</code>: Google Analytics, GA4, meta-analytics, Signal Check, dashboards, Metrics Cookbook, readership, events, dwell time, time on page, scroll</p>
 <section id="provenance" class="level2">
 <h2 class="anchored" data-anchor-id="provenance">Provenance</h2>
@@ -1033,7 +1033,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="fields" class="level2">
 <h2 class="anchored" data-anchor-id="fields">Fields</h2>
-<p>One row per <code>date</code> per <code>streamid</code> per <code>pagepath</code> per <code>pagetitle</code> per <code>eventname</code>.</p>
+<p>One row per <code>date</code> per <code>streamid</code> per <code>pagepath</code> per <code>pagetitle</code> per <code>eventname</code> per <code>section</code> per <code>panel</code>.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1089,6 +1089,16 @@ ul.task-list li input[type="checkbox"] {
 <td>Number of distinct users who fired this event on this page on this day. Do not sum</td>
 </tr>
 <tr class="odd">
+<td>section</td>
+<td>string</td>
+<td>The page section the event came from, an event-scoped GA4 parameter. Sent by <code>section_view</code>, <code>details_open</code>, <code>chart_hover</code> and <code>print</code>.</td>
+</tr>
+<tr class="even">
+<td>panel</td>
+<td>string</td>
+<td>The panel inside the section, e.g.&nbsp;an expandable details block. Sent by the same events as <code>section</code>.</td>
+</tr>
+<tr class="odd">
 <td>pagepath_redacted</td>
 <td>string</td>
 <td><code>pagepath</code> with the Signal Check token removed. Derived in the ETL. Filter and group on this</td>
@@ -1096,7 +1106,7 @@ ul.task-list li input[type="checkbox"] {
 <tr class="even">
 <td>page_kind</td>
 <td>string</td>
-<td>What kind of page this is, one of <code>signal_check</code>, <code>dashboard</code>, <code>redirect</code>, <code>cookbook</code>, <code>preview</code>, or <code>other</code>. Derived in the ETL</td>
+<td>What kind of page this is, one of <code>signal_check</code>, <code>by_the_numbers</code>, <code>dashboard</code>, <code>redirect</code>, <code>cookbook</code>, <code>preview</code>, or <code>other</code>. Derived in the ETL</td>
 </tr>
 </tbody>
 </table>
@@ -1105,7 +1115,8 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="notes">Notes</h2>
 <p><strong>Filter on <code>pagepath_redacted</code> and <code>page_kind</code>, never on <code>pagepath</code>.</strong> The rules are the same as in <a href="../../catalog/google_analytics/meta_page_traffic.html#notes"><code>meta_page_traffic</code></a>. Never put a raw <code>pagepath</code> value, or a query result that includes it, in a public repo or a published report.</p>
 <p><strong>Pages in Signal Check Publishing emit dwell time events</strong> By default, they fire <code>read_1s</code>, <code>read_5s</code>, <code>read_15s</code>, <code>read_30s</code>, <code>read_60s</code>, <code>read_120s</code>, <code>read_300s</code>, and <code>read_600s</code>, each once per page view, counting only the time the tab is visible.</p>
-<p><strong><code>totalusers</code> does not sum across rows.</strong> A reader who fired two events, or visited on two days, is counted in each row. Comparing <code>totalusers</code> between events on the same page and day is fine. Adding them up is not. <code>eventcount</code> is safe to sum.</p>
+<p><strong><code>totalusers</code> does not sum across rows.</strong> A reader who fired two events, visited on two days, or reached two sections is counted in each row, so only <code>eventcount</code> is safe to sum. A section’s reach is its <code>totalusers</code> divided by the <code>page_view</code> <code>totalusers</code> for the same page and day. Users who fired an event anywhere on a page fall between its largest row and the sum of its rows.</p>
+<p><strong>Treat a null <code>section</code> or <code>panel</code> as <code>(not set)</code>.</strong> GA’s two-month retention stopped the backfill at 2026-10-01, so earlier days are null, and <code>section = '(not set)'</code> drops them. Use <code>coalesce(section, '(not set)')</code>, or filter on <code>eventname</code>.</p>
 
 
 </section>
