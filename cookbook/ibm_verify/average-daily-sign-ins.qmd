@@ -3,8 +3,8 @@ title: "Average Daily SSO Events"
 description: "Average SSO events per day for each application."
 ---
 
-The average number of SSO events per day for each application over a selected
-reporting period.
+The average number of successful SSO events per day for each application over a
+selected reporting period.
 
 This metric summarizes daily application usage into a single per-application
 average value. It is useful for understanding typical daily usage during a launch
@@ -12,8 +12,13 @@ period, reporting window, or monitoring period.
 
 ## Calculation
 
-For each application, calculate the average of `total_logins`
+For each application, calculate the average of `successful_logins`
 across all daily records in the selected reporting period.
+
+Do not average `total_logins`. It also counts failed SSO events: 24% of SSO
+events to public services from April 22 to December 10, 2026, and 65% in June.
+That overstates how often people reached a service. For failure rates, see
+[SSO Success Rate by Application](sign-in-success-rate-by-application.qmd).
 
 Group on `application_id`, not `application_name`: a partner can rename an
 application, and the ID does not change. Each ID is labelled with its latest name
@@ -41,7 +46,7 @@ WITH latest_names AS (
 SELECT
     a.application_id,
     n.application_name,
-    AVG(a.total_logins) AS average_daily_sso_events
+    AVG(a.successful_logins) AS average_daily_successful_sso_events
 FROM ibm_verify_events_transformed.events_app_login_counts a
 LEFT JOIN latest_names n ON a.application_id = n.application_id
 -- set the reporting window; see the timespans note in cookbook/notes.qmd
@@ -55,7 +60,7 @@ WHERE CAST(a.from_date AS DATE) BETWEEN DATE '2026-04-22' AND DATE '2026-05-31'
 --     WHERE  s.is_internal
 -- )
 GROUP BY a.application_id, n.application_name
-ORDER BY average_daily_sso_events DESC;
+ORDER BY average_daily_successful_sso_events DESC;
 ```
 
 ## R
@@ -85,10 +90,10 @@ tbl(con, in_schema("ibm_verify_events_transformed", "events_app_login_counts")) 
   left_join(latest_names, by = "application_id") |>
   group_by(application_id, application_name) |>
   summarise(
-    average_daily_sso_events = mean(total_logins, na.rm = TRUE),
+    average_daily_successful_sso_events = mean(successful_logins, na.rm = TRUE),
     .groups = "drop"
   ) |>
-  arrange(desc(average_daily_sso_events))
+  arrange(desc(average_daily_successful_sso_events))
 ```
 
 :::
@@ -100,7 +105,8 @@ tbl(con, in_schema("ibm_verify_events_transformed", "events_app_login_counts")) 
 The average is taken over the daily rows present for each
 application in the window, not over every calendar day. If an application has no
 row on a day with zero activity, that day does not pull the average down, so the
-figure reflects typical activity on active days.
+figure reflects typical activity on active days. A day with only failed SSO events
+still has a row, and counts as zero.
 
 ## Alternative names
 
