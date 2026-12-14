@@ -11,6 +11,12 @@
 #   aws sso login --profile "$AWS_PROFILE"
 #   Rscript tests/run_parity_tests.R
 #
+# Pass .qmd paths to test only those files. Paths outside the cookbook
+# directories are ignored, so the pages changed on a branch can be piped in:
+#
+#   git diff --name-only main -- cookbook |
+#     xargs -r Rscript tests/run_parity_tests.R
+#
 # Exits non-zero if any pair fails to run or the results disagree.
 #
 # SQL and R output column names must match exactly. R blocks can use only the
@@ -50,6 +56,15 @@ on.exit(dbDisconnect(con), add = TRUE)
 
 files <- list.files(cookbook_dirs, pattern = "[.]qmd$", full.names = TRUE)
 files <- sort(files)
+
+requested <- commandArgs(trailingOnly = TRUE)
+if (length(requested) > 0) {
+  files <- intersect(files, sub("^[.]/", "", requested))
+  if (length(files) == 0) {
+    message("No cookbook metric files among the paths given; nothing to test.")
+    quit(status = 0L)
+  }
+}
 
 message(sprintf("Discovered %d metric files:", length(files)))
 for (f in files) message("  ", f)
