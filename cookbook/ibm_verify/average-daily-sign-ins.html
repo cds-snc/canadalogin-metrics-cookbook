@@ -1051,11 +1051,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>The average number of SSO events per day for each application over a selected reporting period.</p>
+<p>The average number of successful SSO events per day for each application over a selected reporting period.</p>
 <p>This metric summarizes daily application usage into a single per-application average value. It is useful for understanding typical daily usage during a launch period, reporting window, or monitoring period.</p>
 <section id="calculation" class="level2">
 <h2 class="anchored" data-anchor-id="calculation">Calculation</h2>
-<p>For each application, calculate the average of <code>total_logins</code> across all daily records in the selected reporting period.</p>
+<p>For each application, calculate the average of <code>successful_logins</code> across all daily records in the selected reporting period.</p>
+<p>Do not average <code>total_logins</code>. It also counts failed SSO events: 24% of SSO events to public services from April 22 to December 10, 2026, and 65% in June. That overstates how often people reached a service. For failure rates, see <a href="../../cookbook/ibm_verify/sign-in-success-rate-by-application.html">SSO Success Rate by Application</a>.</p>
 <p>Group on <code>application_id</code>, not <code>application_name</code>: a partner can rename an application, and the ID does not change. Each ID is labelled with its latest name from <a href="../../catalog/ibm_verify_events_transformed/events_application_mapping.html"><code>events_application_mapping</code></a>. The ID <code>UNKNOWN</code> marks events with no application and is left out.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
@@ -1086,7 +1087,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="kw">SELECT</span></span>
 <span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    a.application_id,</span>
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    n.application_name,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">AVG</span>(a.total_logins) <span class="kw">AS</span> average_daily_sso_events</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">AVG</span>(a.successful_logins) <span class="kw">AS</span> average_daily_successful_sso_events</span>
 <span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="kw">FROM</span> ibm_verify_events_transformed.events_app_login_counts a</span>
 <span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> latest_names n <span class="kw">ON</span> a.application_id <span class="op">=</span> n.application_id</span>
 <span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="co">-- set the reporting window; see the timespans note in cookbook/notes.qmd</span></span>
@@ -1100,7 +1101,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="co">--     WHERE  s.is_internal</span></span>
 <span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="co">-- )</span></span>
 <span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="kw">GROUP</span> <span class="kw">BY</span> a.application_id, n.application_name</span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> average_daily_sso_events <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="kw">ORDER</span> <span class="kw">BY</span> average_daily_successful_sso_events <span class="kw">DESC</span>;</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>latest_names <span class="ot">&lt;-</span> <span class="fu">tbl</span>(con, <span class="fu">in_schema</span>(<span class="st">"ibm_verify_events_transformed"</span>, <span class="st">"events_application_mapping"</span>)) <span class="sc">|&gt;</span></span>
@@ -1127,10 +1128,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(latest_names, <span class="at">by =</span> <span class="st">"application_id"</span>) <span class="sc">|&gt;</span></span>
 <span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(application_id, application_name) <span class="sc">|&gt;</span></span>
 <span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_daily_sso_events =</span> <span class="fu">mean</span>(total_logins, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_daily_successful_sso_events =</span> <span class="fu">mean</span>(successful_logins, <span class="at">na.rm =</span> <span class="cn">TRUE</span>),</span>
 <span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
 <span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(average_daily_sso_events))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(average_daily_successful_sso_events))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </div>
@@ -1140,7 +1141,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="interpretation-notes" class="level2">
 <h2 class="anchored" data-anchor-id="interpretation-notes">Interpretation notes</h2>
-<p>The average is taken over the daily rows present for each application in the window, not over every calendar day. If an application has no row on a day with zero activity, that day does not pull the average down, so the figure reflects typical activity on active days.</p>
+<p>The average is taken over the daily rows present for each application in the window, not over every calendar day. If an application has no row on a day with zero activity, that day does not pull the average down, so the figure reflects typical activity on active days. A day with only failed SSO events still has a row, and counts as zero.</p>
 </section>
 <section id="alternative-names" class="level2">
 <h2 class="anchored" data-anchor-id="alternative-names">Alternative names</h2>
