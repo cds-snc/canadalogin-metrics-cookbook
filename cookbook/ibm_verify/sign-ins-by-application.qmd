@@ -12,13 +12,18 @@ enters no password and no second factor. This metric is useful for understanding
 volume across CanadaLogin-integrated applications. It counts events, not people:
 one person reaching an application several times contributes several events.
 
-The source column is `total_logins`, but the event it counts is what IBM Verify
-calls an SSO event, part of application usage.
+The source column is `successful_logins`, but the event it counts is what IBM
+Verify calls an SSO event, part of application usage.
 
 ## Calculation
 
-Sum `total_logins` over the selected reporting period, grouped
+Sum `successful_logins` over the selected reporting period, grouped
 by application.
+
+Do not sum `total_logins`. It also counts failed SSO events: 24% of SSO events
+to public services from April 22 to December 10, 2026, and 65% in June. That
+overstates how often people reached a service. For failure rates, see
+[SSO Success Rate by Application](sign-in-success-rate-by-application.qmd).
 
 Group on `application_id`, not `application_name`: a partner can rename an
 application, and the ID does not change. Label each ID with its latest name from
@@ -56,7 +61,7 @@ WITH latest_names AS (
 SELECT
   a.application_id,
   n.application_name,
-  SUM(a.total_logins) AS total_sso_events
+  SUM(a.successful_logins) AS successful_sso_events
 FROM   ibm_verify_events_transformed.events_app_login_counts a
 LEFT JOIN latest_names n ON a.application_id = n.application_id
 -- set the reporting window; see the timespans note in cookbook/notes.qmd
@@ -71,7 +76,7 @@ WHERE  CAST(a.from_date AS DATE) BETWEEN DATE '2026-01-01' AND DATE '2026-05-28'
       WHERE  s.is_internal
   )
 GROUP  BY a.application_id, n.application_name
-ORDER  BY total_sso_events DESC;
+ORDER  BY successful_sso_events DESC;
 ```
 
 By service:
@@ -89,7 +94,7 @@ WITH latest_names AS (
 
 SELECT
   COALESCE(s.service_name_en, n.application_name) AS service,
-  SUM(a.total_logins) AS total_sso_events
+  SUM(a.successful_logins) AS successful_sso_events
 FROM   ibm_verify_events_transformed.events_app_login_counts a
 -- left joins keep an application with no alias row, under its latest name
 LEFT JOIN rp.alias al ON al.alias = a.application_id
@@ -101,7 +106,7 @@ WHERE  CAST(a.from_date AS DATE) BETWEEN DATE '2026-01-01' AND DATE '2026-05-28'
   AND  NOT COALESCE(s.is_internal, FALSE)
 -- aggregate after the join: several applications can map to one service
 GROUP  BY COALESCE(s.service_name_en, n.application_name)
-ORDER  BY total_sso_events DESC;
+ORDER  BY successful_sso_events DESC;
 ```
 
 ## R
@@ -133,10 +138,10 @@ tbl(con, in_schema("ibm_verify_events_transformed", "events_app_login_counts")) 
   left_join(latest_names, by = "application_id") |>
   group_by(application_id, application_name) |>
   summarise(
-    total_sso_events = sum(total_logins, na.rm = TRUE),
+    successful_sso_events = sum(successful_logins, na.rm = TRUE),
     .groups = "drop"
   ) |>
-  arrange(desc(total_sso_events))
+  arrange(desc(successful_sso_events))
 ```
 
 By service:
@@ -167,9 +172,9 @@ tbl(con, in_schema("ibm_verify_events_transformed", "events_app_login_counts")) 
   mutate(service = coalesce(service_name_en, application_name)) |>
   group_by(service) |>
   summarise(
-    total_sso_events = sum(total_logins, na.rm = TRUE)
+    successful_sso_events = sum(successful_logins, na.rm = TRUE)
   ) |>
-  arrange(desc(total_sso_events))
+  arrange(desc(successful_sso_events))
 ```
 
 :::
