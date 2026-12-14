@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Not available yet. Daily GA4 traffic to CanadaLogin Partner Portal pages, by page title and path.">
+<meta name="description" content="Daily GA4 traffic to CanadaLogin Partner Portal pages, by page title and path.">
 
 <title>google_analytics.partner_portal_page_traffic – CanadaLogin Metrics Cookbook</title>
 <style>
@@ -999,7 +999,7 @@ ul.task-list li input[type="checkbox"] {
 
 <div>
   <div class="description">
-    Not available yet. Daily GA4 traffic to CanadaLogin Partner Portal pages, by page title and path.
+    Daily GA4 traffic to CanadaLogin Partner Portal pages, by page title and path.
   </div>
 </div>
 
@@ -1016,25 +1016,12 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Not available yet.</strong> The export is deployed, but the Partner Portal is not in production yet. The table will appear in Athena once production traffic arrives. Until then, queries against it fail with a “table not found” error.</p>
-</div>
-</div>
 <p>Daily traffic for the CanadaLogin Partner Portal GA4 property, broken down by page.</p>
 <p>Each row represents one day of traffic to a single Partner Portal page, identified by its title, its path, and the data stream that reported it.</p>
 <p><code>Keywords</code>: Google Analytics, GA4, Partner Portal, page views, traffic, page title, page path, data stream</p>
 <section id="provenance" class="level2">
 <h2 class="anchored" data-anchor-id="provenance">Provenance</h2>
-<p>Pulled daily from the GA4 Data API (<code>runReport</code>) for the Partner Portal property, via the same Lambda and pipeline as <a href="../../catalog/google_analytics/page_traffic.html"><code>page_traffic</code></a>. Only the production data stream is exported. The property’s dev, test, and staging stream is left out.</p>
+<p>Pulled daily from the GA4 Data API (<code>runReport</code>) for the Partner Portal property, via the same Lambda and pipeline as <a href="../../catalog/google_analytics/page_traffic.html"><code>page_traffic</code></a>. Only the production data stream is exported. The property’s dev, test, and staging stream is left out. Data starts on 2026-11-24.</p>
 <ul>
 <li><strong>Updated</strong>: Daily, at 07:00 ET</li>
 <li><strong>Retention</strong>: 7 years</li>
@@ -1108,6 +1095,7 @@ Warning
 <p><strong>This is a separate GA4 property from CanadaLogin.</strong> Its users and sessions are counted independently of <a href="../../catalog/google_analytics/page_traffic.html"><code>page_traffic</code></a> and <a href="../../catalog/google_analytics/property_traffic.html"><code>property_traffic</code></a>. Do not union or sum it with those tables to get a CanadaLogin total.</p>
 <p><strong>The production stream is selected by ID.</strong> The export filters on <code>streamid</code>, so a renamed stream still lands here. Filter on <code>streamid</code>, not <code>streamname</code>, if you need to pin the stream in a query.</p>
 <p><strong>Only <code>screenpageviews</code> sums across pages.</strong> GA4 counts <code>activeusers</code> and <code>sessions</code> <em>within</em> a row’s dimension combination, so a user or session that touched three pages in a day appears in all three rows. Summing either across pages overcounts.</p>
+<p><strong>A missing date means zero views, not missing data.</strong> GA4 writes no row for a day with no traffic. For example, there are no rows for the weekend of 2026-12-05 and 2026-12-06.</p>
 <p><strong>Keep both <code>pagetitle</code> and <code>pagepath</code> in mind when filtering.</strong> A retitled page starts a fresh row with no link to its history. Prefer <code>pagepath</code> for anything that needs to survive a copy or title change.</p>
 
 
