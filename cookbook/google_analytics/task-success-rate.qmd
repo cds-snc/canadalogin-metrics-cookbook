@@ -238,8 +238,14 @@ divides by `migration_not_skipped`, users who answered the legacy sign-in
 prompt without skipping it. The rate is the share of people who chose to link a
 legacy method and finished.
 
-**The prompt step has a time limit** in `migration_existing_to_cl`. The legacy
-method prompt must follow the 2-step verification step within 30 minutes.
+**New and existing users are split at the prompt.** A user who reaches the
+legacy method prompt within 30 minutes of finishing sign-up ("Your CanadaLogin
+is complete") counts as new. Everyone else counts as existing, so the two
+funnels never overlap.
+
+**Data stored before the split overstates existing accounts.** The old existing
+funnel counted many new sign-ups as existing. The split starts at version 3 of
+`migration_existing_to_cl` and version 2 of `migration_new_to_cl`.
 
 #### Manage
 
