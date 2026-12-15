@@ -1225,7 +1225,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Exit</strong>: <code>migration_complete</code>, the “Migration - Confirmation” screen</li>
 </ul>
 <p><strong>The denominator is not the first step.</strong> In both funnels, <code>task_success</code> divides by <code>migration_not_skipped</code>, users who answered the legacy sign-in prompt without skipping it. The rate is the share of people who chose to link a legacy method and finished.</p>
-<p><strong>The prompt step has a time limit</strong> in <code>migration_existing_to_cl</code>. The legacy method prompt must follow the 2-step verification step within 30 minutes.</p>
+<p><strong>New and existing users are split at the prompt.</strong> A user who reaches the legacy method prompt within 30 minutes of finishing sign-up (“Your CanadaLogin is complete”) counts as new. Everyone else counts as existing, so the two funnels never overlap.</p>
+<p><strong>Data stored before the split overstates existing accounts.</strong> The old existing funnel counted many new sign-ups as existing. The split starts at version 3 of <code>migration_existing_to_cl</code> and version 2 of <code>migration_new_to_cl</code>.</p>
 </section>
 <section id="manage" class="level4">
 <h4 class="anchored" data-anchor-id="manage">Manage</h4>
